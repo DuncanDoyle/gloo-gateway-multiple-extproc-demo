@@ -5,7 +5,7 @@ This demo shows how can configure multiple ExtProc Servers in Gloo Gateway. From
 - extProc
 - extProcLate
 
-where both `extProcEarly` and `extProc` run in the HCM network filter (Downstream HTTP filters), and `extProcLate` runs in the upstream cluster's filter chain (Upstream HTTP filters). In this demo we're using this functionality to log the request at the beginning and end of the filter chain, which enables us to inspect how the requests and responses are being altered during filterchain processing.
+where both `extProcEarly` and `extProc` run in the HCM network filter (Downstream HTTP filters), and `extProcLate` runs in the upstream router filter chain (Upstream HTTP filters). In this demo we're using this functionality to log the request at the beginning and end of the filter chain, which enables us to inspect how the requests and responses are being altered during filterchain processing.
 
 ## Installation
 
