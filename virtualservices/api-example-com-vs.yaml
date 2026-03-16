@@ -1,0 +1,46 @@
+apiVersion: gateway.solo.io/v1
+kind: VirtualService
+metadata:
+  name: api-example-com
+  namespace: gloo-system
+  labels:
+    app: httpbin
+spec:
+  virtualHost:
+    domains:
+    - 'api.example.com'
+    routes:
+    - matchers:
+      - prefix: /
+      routeAction:
+        single:
+          upstream:
+            name: httpbin-httpbin-8000
+            namespace: gloo-system
+      options:
+        headerManipulation:
+          requestHeadersToAdd:
+          - header:
+              key: request
+              value: header
+            append: true # 'append: true' is the default but can be explicit
+          responseHeadersToAdd:
+          - header:
+              key: response
+              value: header
+            append: true
+        cors:
+          allowOrigin:
+          - "*"
+        extProcEarly:
+          overrides:
+            processingMode:
+              requestHeaderMode: SEND
+              responseHeaderMode: SEND
+        extProc:
+          disabled: true
+        extProcLate:
+          overrides:
+            processingMode:
+              requestHeaderMode: SEND
+              responseHeaderMode: SEND
