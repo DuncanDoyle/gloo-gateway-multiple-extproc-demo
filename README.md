@@ -1,6 +1,6 @@
 # Gloo Gateway Multiple ExtProc Example
 
-This demo shows how can configure multiple ExtProc Servers in Gloo Gateway. From Gloo Gateway (Enterprise) versions v1.20.8, v1.19.14 && v1.18.24, you can configure 3 different ExtProc Server:
+This demo shows how can configure multiple ExtProc Servers in Gloo Gateway. From Gloo Gateway (Enterprise) versions v1.20.8, v1.19.14 and v1.18.24, you can configure 3 different ExtProc Server:
 - extProcEarly
 - extProc
 - extProcLate
